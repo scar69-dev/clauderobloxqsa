@@ -26,10 +26,12 @@ export const Rig: React.FC<{ t: number; t0: number; t1: number; from: V3; to: V3
   camera.lookAt(l[0], l[1], l[2]); camera.updateMatrixWorld(); return null;
 };
 
-export const Person: React.FC<{ p: V3; h?: number; look: Look; pose: Omit<Pose, "t"> & { t?: number }; f: number; shadow?: boolean; sy?: number }> = ({ p, h = 2.5, look, pose, f, shadow = true, sy }) => (
-  <>{shadow ? <Shadow p={[p[0], sy ?? p[1], p[2]]} r={h * 0.32} /> : null}
-  <Billboard p={p} h={h} draw={(c, W, H) => drawPuppet(c, W, H, look, { ...pose, t: pose.t ?? f })} /></>
-);
+// roll = lying-down angle (rad, +90deg = on the floor head to the right), res = canvas scale for cheap background extras, tint = hologram/blueprint colour multiply
+export const Person: React.FC<{ p: V3; h?: number; look: Look; pose: Omit<Pose, "t"> & { t?: number }; f: number; shadow?: boolean; sy?: number; roll?: number; res?: number; tint?: string }> = ({ p, h = 2.5, look, pose, f, shadow = true, sy, roll = 0, res = 1, tint }) => {
+  const lie = Math.abs(Math.sin(roll));
+  return (<>{shadow ? <Shadow p={[p[0], sy ?? p[1], p[2]]} r={h * 0.32 * (1 + 1.1 * lie)} /> : null}
+  <Billboard p={p} h={h} roll={roll} lift={0.17 * lie} res={res} draw={(c, W, H) => { drawPuppet(c, W, H, look, { ...pose, t: pose.t ?? f }); if (tint) { c.globalCompositeOperation = "source-atop"; c.fillStyle = tint; c.fillRect(0, 0, W, H); c.globalCompositeOperation = "source-over"; } }} /></>);
+};
 
 export const Lights: React.FC<{ warm?: string }> = ({ warm = "#fff2d8" }) => (<><ambientLight intensity={1.55} /><directionalLight position={[4, 8, 5]} intensity={1.3} color={warm} /><directionalLight position={[-5, 3, 2]} intensity={0.5} color="#9ab8ff" /></>);
 

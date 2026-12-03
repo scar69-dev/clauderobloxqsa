@@ -1,237 +1,767 @@
 [
  {
-  "word": "Nvidia",
+  "word": "Colonel",
   "start": 0.0,
-  "end": 0.54
+  "end": 0.35
  },
  {
-  "word": "just",
-  "start": 0.54,
-  "end": 0.83
+  "word": "Brandt",
+  "start": 0.35,
+  "end": 0.93
  },
  {
-  "word": "lost",
-  "start": 0.83,
-  "end": 1.16
+  "word": "leans",
+  "start": 0.93,
+  "end": 1.29
  },
  {
-  "word": "1.7",
-  "start": 1.16,
-  "end": 2.26
- },
- {
-  "word": "trillion",
-  "start": 2.26,
-  "end": 3.02
- },
- {
-  "word": "in",
-  "start": 3.37,
-  "end": 3.43
- },
- {
-  "word": "six",
-  "start": 3.43,
-  "end": 3.95
- },
- {
-  "word": "weeks",
-  "start": 3.95,
-  "end": 4.19
- },
- {
-  "word": "Then",
-  "start": 4.93,
-  "end": 5.35
- },
- {
-  "word": "CEO",
-  "start": 5.35,
-  "end": 5.96
- },
- {
-  "word": "Jensen",
-  "start": 5.96,
-  "end": 6.52
- },
- {
-  "word": "Huang",
-  "start": 6.52,
-  "end": 6.77
- },
- {
-  "word": "resigned",
-  "start": 6.77,
-  "end": 7.58
- },
- {
-  "word": "days",
-  "start": 7.58,
-  "end": 7.96
- },
- {
-  "word": "before",
-  "start": 7.96,
-  "end": 8.31
- },
- {
-  "word": "earnings",
-  "start": 8.31,
-  "end": 8.9
- },
- {
-  "word": "Six",
-  "start": 9.08,
-  "end": 9.56
- },
- {
-  "word": "straight",
-  "start": 9.56,
-  "end": 9.96
- },
- {
-  "word": "weekly",
-  "start": 9.96,
-  "end": 10.37
- },
- {
-  "word": "drops",
-  "start": 10.37,
-  "end": 10.97
+  "word": "over",
+  "start": 1.29,
+  "end": 1.46
  },
  {
   "word": "the",
-  "start": 11.09,
-  "end": 11.16
+  "start": 1.46,
+  "end": 1.56
  },
  {
-  "word": "longest",
-  "start": 11.16,
-  "end": 11.67
+  "word": "map",
+  "start": 1.56,
+  "end": 1.94
  },
  {
-  "word": "streak",
-  "start": 11.67,
-  "end": 12.07
- },
- {
-  "word": "since",
-  "start": 12.07,
-  "end": 12.36
- },
- {
-  "word": "2012",
-  "start": 12.36,
-  "end": 13.27
- },
- {
-  "word": "Interim",
-  "start": 13.48,
-  "end": 13.88
- },
- {
-  "word": "chief",
-  "start": 13.88,
-  "end": 14.17
- },
- {
-  "word": "Colette",
-  "start": 14.17,
-  "end": 14.57
- },
- {
-  "word": "Kress",
-  "start": 14.57,
-  "end": 15.06
- },
- {
-  "word": "now",
-  "start": 15.06,
-  "end": 15.33
- },
- {
-  "word": "faces",
-  "start": 15.33,
-  "end": 15.77
- },
- {
-  "word": "Wall",
-  "start": 15.77,
-  "end": 16.02
- },
- {
-  "word": "Street",
-  "start": 16.02,
-  "end": 16.42
- },
- {
-  "word": "on",
-  "start": 16.42,
-  "end": 16.54
- },
- {
-  "word": "November",
-  "start": 16.54,
-  "end": 16.97
- },
- {
-  "word": "17",
-  "start": 16.97,
-  "end": 17.58
- },
- {
-  "word": "The",
-  "start": 17.94,
-  "end": 18.11
- },
- {
-  "word": "AI",
-  "start": 18.11,
-  "end": 18.46
- },
- {
-  "word": "throne",
-  "start": 18.46,
-  "end": 18.94
- },
- {
-  "word": "is",
-  "start": 18.94,
-  "end": 19.07
- },
- {
-  "word": "shaking",
-  "start": 19.07,
-  "end": 19.9
+  "word": "table",
+  "start": 1.94,
+  "end": 2.49
  },
  {
   "word": "and",
-  "start": 19.9,
-  "end": 20.03
+  "start": 2.49,
+  "end": 2.66
+ },
+ {
+  "word": "his",
+  "start": 2.66,
+  "end": 2.81
+ },
+ {
+  "word": "boot",
+  "start": 2.81,
+  "end": 3.16
+ },
+ {
+  "word": "bumps",
+  "start": 3.16,
+  "end": 3.56
+ },
+ {
+  "word": "a",
+  "start": 3.56,
+  "end": 3.6
+ },
+ {
+  "word": "briefcase",
+  "start": 3.6,
+  "end": 4.32
+ },
+ {
+  "word": "in",
+  "start": 4.32,
+  "end": 4.4
+ },
+ {
+  "word": "his",
+  "start": 4.4,
+  "end": 4.56
+ },
+ {
+  "word": "way",
+  "start": 4.56,
+  "end": 4.85
+ },
+ {
+  "word": "He",
+  "start": 5.29,
+  "end": 5.37
+ },
+ {
+  "word": "shoves",
+  "start": 5.37,
+  "end": 5.72
+ },
+ {
+  "word": "it",
+  "start": 5.72,
+  "end": 5.82
+ },
+ {
+  "word": "behind",
+  "start": 5.82,
+  "end": 6.2
  },
  {
   "word": "the",
-  "start": 20.03,
-  "end": 20.09
+  "start": 6.2,
+  "end": 6.27
  },
  {
-  "word": "whole",
-  "start": 20.09,
-  "end": 20.48
+  "word": "thick",
+  "start": 6.27,
+  "end": 6.69
  },
  {
-  "word": "world",
-  "start": 20.48,
-  "end": 21.08
+  "word": "oak",
+  "start": 6.69,
+  "end": 6.95
+ },
+ {
+  "word": "table",
+  "start": 6.95,
+  "end": 7.28
+ },
+ {
+  "word": "leg",
+  "start": 7.28,
+  "end": 7.8
+ },
+ {
+  "word": "on",
+  "start": 7.8,
+  "end": 7.91
+ },
+ {
+  "word": "the",
+  "start": 7.91,
+  "end": 7.98
+ },
+ {
+  "word": "far",
+  "start": 7.98,
+  "end": 8.38
+ },
+ {
+  "word": "side",
+  "start": 8.38,
+  "end": 8.73
+ },
+ {
+  "word": "from",
+  "start": 8.73,
+  "end": 8.92
+ },
+ {
+  "word": "Hitler",
+  "start": 8.92,
+  "end": 9.4
+ },
+ {
+  "word": "Inside",
+  "start": 9.54,
+  "end": 10.23
+ },
+ {
+  "word": "a",
+  "start": 10.39,
+  "end": 10.44
+ },
+ {
+  "word": "bomb",
+  "start": 10.44,
+  "end": 11.01
  },
  {
   "word": "is",
-  "start": 21.08,
-  "end": 21.2
+  "start": 11.01,
+  "end": 11.2
+ },
+ {
+  "word": "ticking",
+  "start": 11.2,
+  "end": 11.72
+ },
+ {
+  "word": "Stauffenberg",
+  "start": 11.83,
+  "end": 12.61
+ },
+ {
+  "word": "is",
+  "start": 12.61,
+  "end": 12.77
+ },
+ {
+  "word": "already",
+  "start": 12.77,
+  "end": 13.22
+ },
+ {
+  "word": "gone",
+  "start": 13.22,
+  "end": 13.79
+ },
+ {
+  "word": "slipping",
+  "start": 13.98,
+  "end": 14.41
+ },
+ {
+  "word": "out",
+  "start": 14.41,
+  "end": 14.57
+ },
+ {
+  "word": "to",
+  "start": 14.57,
+  "end": 14.67
+ },
+ {
+  "word": "take",
+  "start": 14.67,
+  "end": 14.88
+ },
+ {
+  "word": "a",
+  "start": 14.88,
+  "end": 14.93
+ },
+ {
+  "word": "phone",
+  "start": 14.93,
+  "end": 15.31
+ },
+ {
+  "word": "call",
+  "start": 15.31,
+  "end": 15.64
+ },
+ {
+  "word": "that",
+  "start": 15.64,
+  "end": 15.84
+ },
+ {
+  "word": "never",
+  "start": 15.84,
+  "end": 16.23
+ },
+ {
+  "word": "existed",
+  "start": 16.23,
+  "end": 16.98
+ },
+ {
+  "word": "The",
+  "start": 16.98,
+  "end": 17.07
+ },
+ {
+  "word": "meeting",
+  "start": 17.07,
+  "end": 17.45
+ },
+ {
+  "word": "moved",
+  "start": 17.45,
+  "end": 17.83
+ },
+ {
+  "word": "to",
+  "start": 17.83,
+  "end": 18.0
+ },
+ {
+  "word": "a",
+  "start": 18.0,
+  "end": 18.03
+ },
+ {
+  "word": "wooden",
+  "start": 18.03,
+  "end": 18.39
+ },
+ {
+  "word": "barracks",
+  "start": 18.39,
+  "end": 18.95
+ },
+ {
+  "word": "today",
+  "start": 18.95,
+  "end": 19.31
+ },
+ {
+  "word": "and",
+  "start": 19.31,
+  "end": 19.73
+ },
+ {
+  "word": "the",
+  "start": 19.73,
+  "end": 19.79
+ },
+ {
+  "word": "windows",
+  "start": 19.79,
+  "end": 20.28
+ },
+ {
+  "word": "are",
+  "start": 20.28,
+  "end": 20.42
+ },
+ {
+  "word": "open",
+  "start": 20.42,
+  "end": 20.8
+ },
+ {
+  "word": "because",
+  "start": 20.8,
+  "end": 21.16
+ },
+ {
+  "word": "of",
+  "start": 21.16,
+  "end": 21.26
+ },
+ {
+  "word": "the",
+  "start": 21.26,
+  "end": 21.35
+ },
+ {
+  "word": "July",
+  "start": 21.35,
+  "end": 21.8
+ },
+ {
+  "word": "heat",
+  "start": 21.8,
+  "end": 22.35
+ },
+ {
+  "word": "Nobody",
+  "start": 22.35,
+  "end": 22.72
+ },
+ {
+  "word": "knows",
+  "start": 22.72,
+  "end": 23.14
+ },
+ {
+  "word": "that",
+  "start": 23.14,
+  "end": 23.34
+ },
+ {
+  "word": "matters",
+  "start": 23.34,
+  "end": 23.83
+ },
+ {
+  "word": "yet",
+  "start": 23.83,
+  "end": 24.28
+ },
+ {
+  "word": "Nobody",
+  "start": 24.28,
+  "end": 24.78
+ },
+ {
+  "word": "knows",
+  "start": 24.78,
+  "end": 25.19
+ },
+ {
+  "word": "he",
+  "start": 25.19,
+  "end": 25.34
+ },
+ {
+  "word": "only",
+  "start": 25.34,
+  "end": 25.71
+ },
+ {
+  "word": "armed",
+  "start": 25.71,
+  "end": 26.11
+ },
+ {
+  "word": "one",
+  "start": 26.11,
+  "end": 26.51
+ },
+ {
+  "word": "of",
+  "start": 26.51,
+  "end": 26.61
+ },
+ {
+  "word": "his",
+  "start": 26.61,
+  "end": 26.81
+ },
+ {
+  "word": "two",
+  "start": 26.81,
+  "end": 27.05
+ },
+ {
+  "word": "charges",
+  "start": 27.05,
+  "end": 27.69
+ },
+ {
+  "word": "because",
+  "start": 27.87,
+  "end": 28.21
+ },
+ {
+  "word": "a",
+  "start": 28.21,
+  "end": 28.26
+ },
+ {
+  "word": "sergeant",
+  "start": 28.26,
+  "end": 28.86
+ },
+ {
+  "word": "interrupted",
+  "start": 28.86,
+  "end": 29.5
+ },
+ {
+  "word": "him",
+  "start": 29.5,
+  "end": 29.68
+ },
+ {
+  "word": "and",
+  "start": 29.68,
+  "end": 29.89
+ },
+ {
+  "word": "he",
+  "start": 29.89,
+  "end": 29.96
+ },
+ {
+  "word": "ran",
+  "start": 29.96,
+  "end": 30.28
+ },
+ {
+  "word": "out",
+  "start": 30.28,
+  "end": 30.43
+ },
+ {
+  "word": "of",
+  "start": 30.43,
+  "end": 30.54
+ },
+ {
+  "word": "time",
+  "start": 30.54,
+  "end": 31.01
+ },
+ {
+  "word": "At",
+  "start": 31.56,
+  "end": 31.74
+ },
+ {
+  "word": "12:42",
+  "start": 31.74,
+  "end": 33.08
+ },
+ {
+  "word": "the",
+  "start": 33.08,
+  "end": 33.23
+ },
+ {
+  "word": "room",
+  "start": 33.23,
+  "end": 33.71
+ },
+ {
+  "word": "explodes",
+  "start": 33.71,
+  "end": 34.86
+ },
+ {
+  "word": "Four",
+  "start": 34.86,
+  "end": 35.27
+ },
+ {
+  "word": "men",
+  "start": 35.27,
+  "end": 35.58
+ },
+ {
+  "word": "will",
+  "start": 35.58,
+  "end": 35.76
+ },
+ {
+  "word": "die",
+  "start": 35.76,
+  "end": 36.26
+ },
+ {
+  "word": "Hitler",
+  "start": 36.48,
+  "end": 36.82
+ },
+ {
+  "word": "staggers",
+  "start": 36.82,
+  "end": 37.44
+ },
+ {
+  "word": "out",
+  "start": 37.44,
+  "end": 37.62
+ },
+ {
+  "word": "with",
+  "start": 37.62,
+  "end": 37.77
+ },
+ {
+  "word": "scorched",
+  "start": 37.77,
+  "end": 38.33
+ },
+ {
+  "word": "trousers",
+  "start": 38.33,
+  "end": 38.93
+ },
+ {
+  "word": "and",
+  "start": 38.93,
+  "end": 39.09
+ },
+ {
+  "word": "burst",
+  "start": 39.09,
+  "end": 39.51
+ },
+ {
+  "word": "eardrums",
+  "start": 39.51,
+  "end": 40.15
+ },
+ {
+  "word": "and",
+  "start": 40.42,
+  "end": 40.55
+ },
+ {
+  "word": "Stauffenberg",
+  "start": 40.55,
+  "end": 41.4
  },
  {
   "word": "watching",
-  "start": 21.2,
-  "end": 21.73
+  "start": 41.4,
+  "end": 41.83
+ },
+ {
+  "word": "the",
+  "start": 41.83,
+  "end": 41.91
+ },
+ {
+  "word": "smoke",
+  "start": 41.91,
+  "end": 42.29
+ },
+ {
+  "word": "from",
+  "start": 42.29,
+  "end": 42.48
+ },
+ {
+  "word": "outside",
+  "start": 42.48,
+  "end": 43.23
+ },
+ {
+  "word": "is",
+  "start": 43.23,
+  "end": 43.39
+ },
+ {
+  "word": "certain",
+  "start": 43.39,
+  "end": 44.08
+ },
+ {
+  "word": "no",
+  "start": 44.08,
+  "end": 44.24
+ },
+ {
+  "word": "one",
+  "start": 44.24,
+  "end": 44.48
+ },
+ {
+  "word": "could",
+  "start": 44.48,
+  "end": 44.66
+ },
+ {
+  "word": "have",
+  "start": 44.66,
+  "end": 44.79
+ },
+ {
+  "word": "lived",
+  "start": 44.79,
+  "end": 45.25
+ },
+ {
+  "word": "But",
+  "start": 46.0,
+  "end": 46.16
+ },
+ {
+  "word": "the",
+  "start": 46.16,
+  "end": 46.3
+ },
+ {
+  "word": "oak",
+  "start": 46.3,
+  "end": 46.62
+ },
+ {
+  "word": "leg",
+  "start": 46.62,
+  "end": 47.01
+ },
+ {
+  "word": "took",
+  "start": 47.01,
+  "end": 47.26
+ },
+ {
+  "word": "the",
+  "start": 47.26,
+  "end": 47.35
+ },
+ {
+  "word": "blast",
+  "start": 47.35,
+  "end": 47.88
+ },
+ {
+  "word": "meant",
+  "start": 47.88,
+  "end": 48.16
+ },
+ {
+  "word": "for",
+  "start": 48.16,
+  "end": 48.3
+ },
+ {
+  "word": "the",
+  "start": 48.3,
+  "end": 48.4
+ },
+ {
+  "word": "man",
+  "start": 48.4,
+  "end": 48.7
+ },
+ {
+  "word": "behind",
+  "start": 48.7,
+  "end": 49.15
+ },
+ {
+  "word": "it",
+  "start": 49.15,
+  "end": 49.51
+ },
+ {
+  "word": "Move",
+  "start": 49.51,
+  "end": 49.83
+ },
+ {
+  "word": "one",
+  "start": 49.83,
+  "end": 50.12
+ },
+ {
+  "word": "briefcase",
+  "start": 50.12,
+  "end": 50.77
+ },
+ {
+  "word": "eighteen",
+  "start": 50.9,
+  "end": 51.39
+ },
+ {
+  "word": "inches",
+  "start": 51.39,
+  "end": 51.77
+ },
+ {
+  "word": "the",
+  "start": 51.77,
+  "end": 51.95
+ },
+ {
+  "word": "other",
+  "start": 51.95,
+  "end": 52.18
+ },
+ {
+  "word": "way",
+  "start": 52.18,
+  "end": 52.8
+ },
+ {
+  "word": "and",
+  "start": 52.8,
+  "end": 52.98
+ },
+ {
+  "word": "the",
+  "start": 52.98,
+  "end": 53.06
+ },
+ {
+  "word": "twentieth",
+  "start": 53.06,
+  "end": 53.56
+ },
+ {
+  "word": "century",
+  "start": 53.56,
+  "end": 54.31
+ },
+ {
+  "word": "ends",
+  "start": 54.31,
+  "end": 54.71
+ },
+ {
+  "word": "differently",
+  "start": 54.71,
+  "end": 55.36
  }
 ]

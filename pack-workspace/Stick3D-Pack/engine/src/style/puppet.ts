@@ -1,12 +1,18 @@
 // 2D stick-figure puppet v3: thick bean body, thin sticks, shading, physics-driven transforms, nervous acting.
 export type Look = {
-  skin: string; body: string; outfit?: "suit" | "leather" | "blazer" | "hoodie" | "shirt"; tie?: string; shirt?: string;
+  skin: string; body: string; outfit?: "suit" | "leather" | "blazer" | "hoodie" | "shirt" | "uniform"; tie?: string; shirt?: string;
   hair?: "none" | "short" | "bob" | "swept" | "grey"; hairColor?: string; glasses?: boolean; badge?: string; hat?: string; shoe?: string;
+  // v5 (history pack): cap = peaked officer cap colour, patch = black eyepatch on the screen-right eye, stache = small moustache colour,
+  // pants = thick trousers colour (omit for the classic thin stick legs), collar = uniform collar-tab / shoulder-board colour
+  cap?: string; patch?: boolean; stache?: string; pants?: string; collar?: string;
 };
 export type Arms = "down" | "up" | "hold" | "point" | "head" | "chest" | "box" | "shrug";
 export type Pose = {
   t: number; walk?: number /* phase radians */; speed?: number /* 0..1 stride amplitude */; mood?: "grin" | "smile" | "shock" | "deadpan" | "worry" | "angry" | "laugh" | "gulp";
   arms?: Arms; armK?: number; armR?: [number, number]; armL?: [number, number]; armRK?: number; armLK?: number; /* IK hand targets in puppet-height units: x from body centre (screen right +), y from feet up */ nerv?: number; sweat?: number; squash?: number; tilt?: number; lookX?: number; flip?: boolean; hunch?: number; air?: number;
+  // v5: burn 0..1 = charred trousers + soot + frizzed hair + smoke wisps | ring 0..1 = ringing-ears arcs | dazed 0..1 = spiral eyes
+  // kick 0..1 = one foot swings sideways and lifts (kickDir -1 = screen-left foot, +1 = screen-right foot)
+  burn?: number; ring?: number; dazed?: number; kick?: number; kickDir?: number;
 };
 export const INK = "#0b0d1a";
 const sh = (c: CanvasRenderingContext2D, color: string, f: () => void) => { c.save(); f(); c.restore(); };
@@ -26,12 +32,27 @@ export function drawPuppet(c: CanvasRenderingContext2D, W: number, H: number, lo
   const bodyTop = bodyTopBase - bob + hunch * 8 * S;
   const shoe = look.shoe ?? INK;
   // legs
+  const burn = p.burn ?? 0, kk = p.kick ?? 0, kd = p.kickDir ?? -1;
   for (const s of [-1, 1]) {
     const ph = moving ? Math.sin(w! + (s > 0 ? Math.PI : 0)) : 0, lift = moving ? Math.max(0, Math.cos(w! + (s > 0 ? Math.PI : 0))) : 0;
-    const sw = moving ? ph * 44 * S * amp : s * 12 * S + (p.air ? s * 14 * S : 0);
-    const x0 = cx + s * 24 * S, y0 = bodyTop + bodyH - 8 * S, fy = feetY - 12 * S - (moving ? lift * 14 * S * amp : 0) - (p.air ?? 0) * 18 * S;
-    c.lineWidth = 10 * S; c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(x0 + sw * 0.2, (y0 + fy) / 2, x0 + sw, fy); c.stroke();
-    c.fillStyle = shoe; c.lineWidth = 5 * S; c.beginPath(); c.ellipse(x0 + sw + 10 * S, fy + 6 * S, 21 * S, 10 * S, 0, 0, 7); c.fill(); c.stroke();
+    let sw = moving ? ph * 44 * S * amp : s * 12 * S + (p.air ? s * 14 * S : 0);
+    const x0 = cx + s * 24 * S, y0 = bodyTop + bodyH - 8 * S; let fy = feetY - 12 * S - (moving ? lift * 14 * S * amp : 0) - (p.air ?? 0) * 18 * S;
+    if (kk && s === kd) { sw += kd * kk * 56 * S; fy -= kk * 10 * S; } // kick: foot swings sideways and lifts
+    const leg = () => { c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(x0 + sw * 0.2, (y0 + fy) / 2, x0 + sw, fy); };
+    if (look.pants) { // thick trousers (+ charred patches, torn knees when burnt)
+      const pw = 17 * S; c.strokeStyle = INK; c.lineWidth = pw + 7 * S; leg(); c.stroke(); c.strokeStyle = look.pants; c.lineWidth = pw; leg(); c.stroke();
+      if (burn > 0) {
+        c.save(); c.globalAlpha = Math.min(1, burn * 1.3); c.strokeStyle = "#1c1410"; c.lineWidth = pw * 0.92; c.setLineDash([17 * S, 12 * S]); c.lineDashOffset = s * 9 * S; leg(); c.stroke(); c.setLineDash([]);
+        for (const u of [0.42, 0.7]) { const bx = (1 - u) * (1 - u) * x0 + 2 * (1 - u) * u * (x0 + sw * 0.2) + u * u * (x0 + sw), by = (1 - u) * (1 - u) * y0 + 2 * (1 - u) * u * ((y0 + fy) / 2) + u * u * fy; c.fillStyle = look.skin; c.strokeStyle = "#1c1410"; c.lineWidth = 3 * S; c.beginPath(); c.ellipse(bx, by, 6.5 * S, 8.5 * S, 0.4 * s, 0, 7); c.fill(); c.stroke(); }
+        c.restore();
+      }
+      c.strokeStyle = INK;
+    } else { c.lineWidth = 10 * S; leg(); c.stroke(); }
+    c.fillStyle = shoe; c.lineWidth = 5 * S; c.beginPath(); c.ellipse(x0 + sw + 10 * S, fy + 6 * S, look.pants ? 24 * S : 21 * S, look.pants ? 12 * S : 10 * S, 0, 0, 7); c.fill(); c.stroke();
+  }
+  if (burn > 0.2) { // smoke wisps rising off the legs
+    for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const u = (p.t * 0.045 + k / 3 + (s > 0 ? 0.17 : 0)) % 1, bx = cx + s * 24 * S + Math.sin(p.t * 0.2 + k * 2 + s) * 7 * S, by = feetY - 30 * S - u * 120 * S; c.globalAlpha = (1 - u) * 0.6 * burn; c.fillStyle = "#4a4a52"; c.beginPath(); c.arc(bx, by, (7 + u * 14) * S, 0, 7); c.fill(); }
+    c.globalAlpha = 1;
   }
   // arms
   const mode = p.arms ?? "down", ak = p.armK ?? 1;
@@ -76,11 +97,19 @@ export function drawPuppet(c: CanvasRenderingContext2D, W: number, H: number, lo
   } else if (o === "hoodie") {
     c.fillStyle = "rgba(0,0,0,.18)"; c.beginPath(); c.ellipse(cx, bodyTop + 6 * S, 46 * S, 18 * S, 0, 0, 7); c.fill();
     c.strokeStyle = "#fff"; c.lineWidth = 4 * S; c.beginPath(); c.moveTo(cx - 12 * S, bodyTop + 16 * S); c.lineTo(cx - 12 * S, bodyTop + 70 * S); c.moveTo(cx + 12 * S, bodyTop + 16 * S); c.lineTo(cx + 12 * S, bodyTop + 70 * S); c.stroke();
+  } else if (o === "uniform") { // field tunic: stand-up collar with tabs, buttons, chest pockets, belt + buckle (no insignia)
+    c.fillStyle = look.shirt ?? "#d9d4c0"; c.beginPath(); c.moveTo(cx - 24 * S, bodyTop - 4 * S); c.lineTo(cx + 24 * S, bodyTop - 4 * S); c.lineTo(cx, bodyTop + bodyH * 0.34); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = "rgba(0,0,0,.20)"; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(cx + s * 4 * S, bodyTop + bodyH * 0.3); c.lineTo(cx + s * 40 * S, bodyTop - 8 * S); c.lineTo(cx + s * 30 * S, bodyTop + 24 * S); c.closePath(); c.fill(); }
+    c.fillStyle = "#e4c35a"; for (const k of [0.42, 0.58, 0.74]) { c.beginPath(); c.arc(cx, bodyTop + bodyH * k, 4.2 * S, 0, 7); c.fill(); }
+    c.strokeStyle = "rgba(0,0,0,.4)"; c.lineWidth = 4 * S; for (const s of [-1, 1]) c.strokeRect(cx + s * 38 * S - 14 * S, bodyTop + bodyH * 0.36, 28 * S, 24 * S);
+    c.fillStyle = "#2a1c12"; c.fillRect(cx - bodyW, bodyTop + bodyH * 0.8, bodyW * 2, 12 * S); c.fillStyle = "#d9b64a"; c.strokeStyle = INK; c.lineWidth = 3 * S; c.fillRect(cx - 10 * S, bodyTop + bodyH * 0.8 - 1 * S, 20 * S, 14 * S); c.strokeRect(cx - 10 * S, bodyTop + bodyH * 0.8 - 1 * S, 20 * S, 14 * S);
+    c.fillStyle = look.collar ?? "#9c2b2b"; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(cx + s * 30 * S, bodyTop + 2 * S); c.lineTo(cx + s * 42 * S, bodyTop + 8 * S); c.lineTo(cx + s * 30 * S, bodyTop + 16 * S); c.lineTo(cx + s * 22 * S, bodyTop + 8 * S); c.closePath(); c.fill(); c.stroke(); }
   } else { c.fillStyle = "rgba(255,255,255,.3)"; c.beginPath(); c.ellipse(cx - 34 * S, bodyTop + 44 * S, 14 * S, 42 * S, 0.2, 0, 7); c.fill(); c.strokeStyle = "rgba(0,0,0,.25)"; c.lineWidth = 4 * S; c.beginPath(); c.moveTo(cx - 20 * S, bodyTop + bodyH * 0.8); c.quadraticCurveTo(cx, bodyTop + bodyH * 0.68, cx + 24 * S, bodyTop + bodyH * 0.8); c.stroke(); }
   // form shading (right side darker, bottom darker)
   const g = c.createLinearGradient(cx - bodyW / 2, 0, cx + bodyW / 2, 0); g.addColorStop(0, "rgba(255,255,255,.10)"); g.addColorStop(0.55, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,20,.34)"); c.fillStyle = g; c.fillRect(cx - bodyW, bodyTop - 20, bodyW * 2, bodyH + 40);
   c.restore();
   c.lineWidth = 10 * S; torso(); c.stroke();
+  if (o === "uniform") { c.fillStyle = look.collar ?? "#9c2b2b"; c.strokeStyle = INK; c.lineWidth = 3.5 * S; for (const s of [-1, 1]) { const bx = cx + s * bodyW * 0.4 - 15 * S, by = bodyTop + 14 * S; c.fillRect(bx, by, 30 * S, 10 * S); c.strokeRect(bx, by, 30 * S, 10 * S); } } // shoulder boards
   if (look.badge) { const sw = Math.sin(p.t * 0.15) * 2 * S + (moving ? Math.sin(w!) * 4 * S : 0); c.fillStyle = "#fff"; c.strokeStyle = INK; c.lineWidth = 4 * S; c.fillRect(cx + 22 * S + sw, bodyTop + bodyH * 0.42, 36 * S, 46 * S); c.strokeRect(cx + 22 * S + sw, bodyTop + bodyH * 0.42, 36 * S, 46 * S); c.fillStyle = look.badge; c.fillRect(cx + 26 * S + sw, bodyTop + bodyH * 0.42 + 4 * S, 28 * S, 11 * S); c.fillStyle = "#99a"; c.fillRect(cx + 28 * S + sw, bodyTop + bodyH * 0.42 + 22 * S, 24 * S, 4 * S); c.fillRect(cx + 28 * S + sw, bodyTop + bodyH * 0.42 + 31 * S, 16 * S, 4 * S); }
   // head
   const hy = hyBase + Math.sin(p.t * 0.12) * 1.5 * S + (moving ? Math.sin((w ?? 0) * 2) * 3 * S * amp : 0), hx = hxBase;
@@ -91,6 +120,7 @@ export function drawPuppet(c: CanvasRenderingContext2D, W: number, H: number, lo
   c.save(); c.beginPath(); c.arc(hx, hy, hair === "bob" ? hr * 0.88 : hr, 0, 7); c.clip();
   const hg = c.createRadialGradient(hx - hr * 0.35, hy - hr * 0.35, hr * 0.1, hx, hy, hr * 1.1); hg.addColorStop(0, "rgba(255,255,255,.28)"); hg.addColorStop(0.6, "rgba(0,0,0,0)"); hg.addColorStop(1, "rgba(60,20,0,.25)"); c.fillStyle = hg; c.fillRect(hx - hr, hy - hr, hr * 2, hr * 2);
   if (nerv > 0.2 || p.mood === "shock" || p.mood === "worry") { c.fillStyle = `rgba(255,90,90,${0.18 + nerv * 0.2})`; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(hx + s * hr * 0.55, hy + hr * 0.3, hr * 0.2, hr * 0.12, 0, 0, 7); c.fill(); } }
+  if ((p.burn ?? 0) > 0) { c.fillStyle = `rgba(28,18,10,${0.5 * Math.min(1, p.burn!)})`; for (const [ox, oy, rx, ry] of [[-0.42, -0.22, 0.36, 0.3], [0.48, 0.12, 0.32, 0.26], [0.0, 0.52, 0.44, 0.2], [-0.1, -0.62, 0.5, 0.18]]) { c.beginPath(); c.ellipse(hx + ox * hr, hy + oy * hr, rx * hr, ry * hr, 0.3, 0, 7); c.fill(); } } // soot
   c.restore(); c.strokeStyle = INK; c.lineWidth = 11 * S; c.beginPath(); c.arc(hx, hy, hair === "bob" ? hr * 0.88 : hr, 0, 7); c.stroke();
   if (hair !== "none" && hair !== "bob") {
     c.fillStyle = hair === "grey" ? "#a9aab4" : hc; c.lineWidth = 8 * S; c.beginPath(); c.arc(hx, hy, hr - 4 * S, Math.PI * 1.04, Math.PI * 1.96);
@@ -99,6 +129,7 @@ export function drawPuppet(c: CanvasRenderingContext2D, W: number, H: number, lo
     c.strokeStyle = "rgba(255,255,255,.25)"; c.lineWidth = 4 * S; c.beginPath(); c.arc(hx, hy, hr * 0.78, Math.PI * 1.2, Math.PI * 1.45); c.stroke(); c.strokeStyle = INK;
   }
   if (hair === "bob") { c.fillStyle = hc; c.lineWidth = 7 * S; c.beginPath(); c.arc(hx, hy - hr * 0.1, hr * 0.85, Math.PI * 1.03, Math.PI * 1.97); c.quadraticCurveTo(hx, hy - hr * 0.4, hx - hr * 0.82, hy - hr * 0.1); c.fill(); }
+  if ((p.burn ?? 0) > 0.3 && hair !== "none") { c.strokeStyle = hair === "grey" ? "#a9aab4" : hc; c.lineWidth = 7 * S; for (let k = 0; k < 11; k++) { const a = -Math.PI * (0.06 + 0.88 * k / 10), l = (1.18 + 0.2 * Math.sin(k * 3.1 + p.t * 0.3)) * hr; c.beginPath(); c.moveTo(hx + Math.cos(a) * hr * 0.9, hy + Math.sin(a) * hr * 0.9); c.lineTo(hx + Math.cos(a) * l, hy + Math.sin(a) * l); c.stroke(); } c.strokeStyle = INK; } // frizzed hair
   // face
   c.lineWidth = 6 * S; c.strokeStyle = INK; const m = p.mood ?? "smile";
   const blink = (p.t % 100) > 96, eyeY = hy + hr * 0.03, ex0 = hx - hr * 0.38, ex1 = hx + hr * 0.38;
@@ -107,10 +138,12 @@ export function drawPuppet(c: CanvasRenderingContext2D, W: number, H: number, lo
     if (m === "grin" || m === "laugh") { c.beginPath(); c.arc(ex, eyeY + 9 * S, 16 * S, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); return; }
     if (blink) { c.beginPath(); c.moveTo(ex - 14 * S, eyeY); c.lineTo(ex + 14 * S, eyeY); c.stroke(); return; }
     const r = m === "shock" ? 23 * S : 14.5 * S; c.fillStyle = "#fff"; c.beginPath(); c.arc(ex, eyeY, r, 0, 7); c.fill(); c.stroke();
+    if ((p.dazed ?? 0) > 0.3) { c.save(); c.strokeStyle = INK; c.lineWidth = 3 * S; c.beginPath(); for (let a = 0.3; a < 12; a += 0.3) { const rr = a * 1.2 * S, xx = ex + Math.cos(a + p.t * 0.4) * rr, yy = eyeY + Math.sin(a + p.t * 0.4) * rr; a > 0.31 ? c.lineTo(xx, yy) : c.moveTo(xx, yy); } c.stroke(); c.restore(); return; } // dazed: spiral eyes
     c.fillStyle = INK; c.beginPath(); c.arc(ex + dartX, eyeY + 1, m === "shock" ? 4.5 * S : 5.8 * S, 0, 7); c.fill();
     c.fillStyle = "#fff"; c.beginPath(); c.arc(ex + dartX - 1.5 * S, eyeY - 1.5 * S, 1.6 * S, 0, 7); c.fill();
   };
   eye(ex0); eye(ex1);
+  if (look.patch) { c.fillStyle = INK; c.strokeStyle = INK; c.lineWidth = 5 * S; c.beginPath(); c.moveTo(ex1 - 14 * S, eyeY - 14 * S); c.lineTo(hx - hr * 0.98, hy - hr * 0.3); c.moveTo(ex1 + 18 * S, eyeY - 8 * S); c.lineTo(hx + hr * 0.99, hy - hr * 0.1); c.stroke(); c.beginPath(); c.ellipse(ex1, eyeY, 22 * S, 20 * S, 0.2, 0, 7); c.fill(); } // eyepatch (screen-right eye)
   c.lineWidth = 6 * S; c.strokeStyle = INK; c.beginPath();
   if (m === "angry") { c.moveTo(ex0 - 20 * S, eyeY - 32 * S); c.lineTo(ex0 + 16 * S, eyeY - 17 * S); c.moveTo(ex1 + 20 * S, eyeY - 32 * S); c.lineTo(ex1 - 16 * S, eyeY - 17 * S); }
   else if (m === "worry" || m === "gulp") { const tw = nerv ? Math.sin(p.t * 0.7) * 3 * S : 0; c.moveTo(ex0 - 16 * S, eyeY - 16 * S + tw); c.lineTo(ex0 + 16 * S, eyeY - 32 * S); c.moveTo(ex1 + 16 * S, eyeY - 16 * S - tw); c.lineTo(ex1 - 16 * S, eyeY - 32 * S); }
@@ -124,6 +157,8 @@ export function drawPuppet(c: CanvasRenderingContext2D, W: number, H: number, lo
   else if (m === "angry") { c.moveTo(hx - 26 * S, my + 14 * S); c.quadraticCurveTo(hx, my - 8 * S, hx + 26 * S, my + 14 * S); c.stroke(); }
   else if (m === "deadpan") { c.moveTo(hx - 20 * S, my + 4 * S); c.lineTo(hx + 20 * S, my + 4 * S); c.stroke(); }
   else { c.arc(hx, my - 14 * S, 30 * S, 0.35, Math.PI - 0.35); c.stroke(); }
+  if (look.stache) { c.fillStyle = look.stache; c.strokeStyle = INK; c.lineWidth = 3 * S; c.beginPath(); c.roundRect(hx - 17 * S, hy + hr * 0.25, 34 * S, 11 * S, 5 * S); c.fill(); c.stroke(); }
+  if ((p.ring ?? 0) > 0) { for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const u = (p.t * 0.07 + k / 3) % 1, a0 = s > 0 ? -0.95 : Math.PI - 0.95; c.globalAlpha = (1 - u) * Math.min(1, p.ring!); const rr = (14 + u * 40) * S; c.strokeStyle = INK; c.lineWidth = 9 * S; c.beginPath(); c.arc(hx + s * hr * 0.95, hy + hr * 0.08, rr, a0, a0 + 1.9); c.stroke(); c.strokeStyle = "#fff6b0"; c.lineWidth = 5 * S; c.beginPath(); c.arc(hx + s * hr * 0.95, hy + hr * 0.08, rr, a0, a0 + 1.9); c.stroke(); } c.globalAlpha = 1; c.strokeStyle = INK; } // ringing ears
   if (look.glasses) { c.lineWidth = 6 * S; c.fillStyle = "rgba(190,225,255,.28)"; for (const ex of [ex0, ex1]) { c.beginPath(); c.arc(ex, eyeY, 28 * S, 0, 7); c.fill(); c.stroke(); } c.beginPath(); c.moveTo(ex0 + 28 * S, eyeY); c.lineTo(ex1 - 28 * S, eyeY); c.stroke(); }
   // sweat: drops sliding down the face + flung drops
   const sw = p.sweat ?? 0;
@@ -134,6 +169,13 @@ export function drawPuppet(c: CanvasRenderingContext2D, W: number, H: number, lo
       c.beginPath(); c.moveTo(x, y - r * 1.6); c.quadraticCurveTo(x + r, y, x, y + r * 0.6); c.quadraticCurveTo(x - r, y, x, y - r * 1.6); c.fill(); c.stroke();
     }
     if (sw > 0.6) for (let k = 0; k < 2; k++) { const u = ((p.t * 0.06 + k * 0.5) % 1), dir = k ? -1 : 1, x = hx + dir * (hr + u * 70 * S), y = hy - hr * 0.5 - Math.sin(u * Math.PI) * 40 * S + u * u * 60 * S; c.globalAlpha = 1 - u; c.beginPath(); c.arc(x, y, 6 * S, 0, 7); c.fill(); c.globalAlpha = 1; }
+  }
+  if (look.cap) { // peaked officer cap: dome + band + visor + badge (drawn last so it covers the forehead)
+    const cy = hy - hr * 0.6; c.strokeStyle = INK; c.lineWidth = 8 * S; c.fillStyle = look.cap;
+    c.beginPath(); c.moveTo(hx - hr * 0.97, cy + 6 * S); c.quadraticCurveTo(hx - hr * 1.12, cy - hr * 0.62, hx - hr * 0.5, cy - hr * 0.7); c.quadraticCurveTo(hx, cy - hr * 0.84, hx + hr * 0.5, cy - hr * 0.7); c.quadraticCurveTo(hx + hr * 1.12, cy - hr * 0.62, hx + hr * 0.97, cy + 6 * S); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = "#17171f"; c.beginPath(); c.roundRect(hx - hr * 0.98, cy - 4 * S, hr * 1.96, 22 * S, 6 * S); c.fill(); c.stroke();
+    c.fillStyle = "#101018"; c.beginPath(); c.ellipse(hx, cy + 22 * S, hr * 0.72, 12 * S, 0, 0, Math.PI); c.fill(); c.stroke();
+    c.fillStyle = "#e0bf55"; c.lineWidth = 3 * S; c.beginPath(); c.arc(hx, cy + 7 * S, 7 * S, 0, 7); c.fill(); c.stroke();
   }
   if (look.hat) { c.fillStyle = look.hat; c.lineWidth = 8 * S; c.beginPath(); c.ellipse(hx, hy - hr * 0.8, hr * 0.95, hr * 0.28, 0, Math.PI, 0); c.fill(); c.stroke(); }
   c.restore();

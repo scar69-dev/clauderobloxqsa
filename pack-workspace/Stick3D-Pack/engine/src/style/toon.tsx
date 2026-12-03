@@ -9,7 +9,7 @@ export const INK = "#0b0d1a";
 const ramp = (() => { const d = new Uint8Array([90, 170, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
 
 // Toon box with thick ink outline (fat lines, width in px)
-export const Box: React.FC<{ p: [number, number, number]; s: [number, number, number]; color: string; rot?: [number, number, number]; line?: number; opacity?: number }> = ({ p, s, color, rot = [0, 0, 0], line = 4 }) => {
+export const Box: React.FC<{ p: [number, number, number]; s: [number, number, number]; color: string; rot?: [number, number, number]; line?: number; opacity?: number }> = ({ p, s, color, rot = [0, 0, 0], line = 4, opacity = 1 }) => {
   const { size } = useThree();
   const geo = useMemo(() => new THREE.BoxGeometry(1, 1, 1), []);
   const edges = useMemo(() => { const g = new LineSegmentsGeometry(); g.setPositions(new THREE.EdgesGeometry(geo).attributes.position.array as Float32Array); return g; }, [geo]);
@@ -17,7 +17,7 @@ export const Box: React.FC<{ p: [number, number, number]; s: [number, number, nu
   const seg = useMemo(() => new LineSegments2(edges, mat), [edges, mat]);
   return (
     <group position={p} rotation={rot} scale={s}>
-      <mesh geometry={geo}><meshToonMaterial color={color} gradientMap={ramp} /></mesh>
+      <mesh geometry={geo}><meshToonMaterial color={color} gradientMap={ramp} transparent={opacity < 1} opacity={opacity} depthWrite={opacity >= 1} /></mesh>
       <primitive object={seg} />
     </group>
   );
@@ -36,10 +36,11 @@ export const BrickWall: React.FC<{ p: [number, number, number]; rot?: [number, n
 };
 
 // Generic canvas-textured plane (text signs, charts, calendars); redrawn every frame
-export const CanvasPlane: React.FC<{ p: [number, number, number]; s: [number, number]; rot?: [number, number, number]; px?: [number, number]; draw: (c: CanvasRenderingContext2D, W: number, H: number) => void; face?: boolean; frame?: string; additive?: boolean }> = ({ p, s, rot = [0, 0, 0], px = [512, 512], draw, face, frame, additive }) => {
+// once = static texture: drawn a single time on mount (oak grain, printed maps...) instead of every frame
+export const CanvasPlane: React.FC<{ p: [number, number, number]; s: [number, number]; rot?: [number, number, number]; px?: [number, number]; draw: (c: CanvasRenderingContext2D, W: number, H: number) => void; face?: boolean; frame?: string; additive?: boolean; once?: boolean }> = ({ p, s, rot = [0, 0, 0], px = [512, 512], draw, face, frame, additive, once }) => {
   const { camera } = useThree();
-  const { cv, tex } = useMemo(() => { const cv = document.createElement("canvas"); cv.width = px[0]; cv.height = px[1]; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; return { cv, tex }; }, []);
-  draw(cv.getContext("2d")!, px[0], px[1]); tex.needsUpdate = true;
+  const { cv, tex } = useMemo(() => { const cv = document.createElement("canvas"); cv.width = px[0]; cv.height = px[1]; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; if (once) { draw(cv.getContext("2d")!, px[0], px[1]); tex.needsUpdate = true; } return { cv, tex }; }, []);
+  if (!once) { draw(cv.getContext("2d")!, px[0], px[1]); tex.needsUpdate = true; }
   const ref = React.useRef<THREE.Group>(null);
   React.useLayoutEffect(() => { if (face && ref.current) ref.current.quaternion.copy(camera.quaternion); });
   return (<group ref={ref} position={p} rotation={rot}>
@@ -49,14 +50,16 @@ export const CanvasPlane: React.FC<{ p: [number, number, number]; s: [number, nu
 };
 
 // Upright (yaw-only) billboard: never tilts with camera pitch, so feet stay on the floor
-export const Billboard: React.FC<{ p: [number, number, number]; h: number; draw: (c: CanvasRenderingContext2D, W: number, H: number) => void }> = ({ p, h, draw }) => {
+// roll = rotation (rad) about the feet pivot in the screen plane (lying on the floor), lift = fraction of h the pivot is raised so a lying body rests ON the floor,
+// res < 1 = cheaper canvas for background extras (the puppet scales itself: S = W / 400)
+export const Billboard: React.FC<{ p: [number, number, number]; h: number; draw: (c: CanvasRenderingContext2D, W: number, H: number) => void; roll?: number; lift?: number; res?: number }> = ({ p, h, draw, roll = 0, lift = 0, res = 1 }) => {
   const { camera } = useThree();
-  const W = 512, H = 768;
+  const W = Math.round(512 * res), H = Math.round(768 * res);
   const { cv, tex } = useMemo(() => { const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; return { cv, tex }; }, []);
   draw(cv.getContext("2d")!, W, H); tex.needsUpdate = true;
   const ref = React.useRef<THREE.Group>(null);
   React.useLayoutEffect(() => { if (ref.current) ref.current.rotation.y = Math.atan2(camera.position.x - p[0], camera.position.z - p[2]); });
-  return <group ref={ref} position={[p[0], p[1] + h * 0.483, p[2]]}><mesh><planeGeometry args={[h * W / H, h]} /><meshBasicMaterial map={tex} transparent alphaTest={0.02} /></mesh></group>;
+  return <group ref={ref} position={[p[0], p[1], p[2]]}><group position={[0, lift * h, 0]} rotation={[0, 0, roll]}><group position={[0, h * 0.483, 0]}><mesh><planeGeometry args={[h * W / H, h]} /><meshBasicMaterial map={tex} transparent alphaTest={0.02} /></mesh></group></group></group>;
 };
 
 // soft contact shadow on the floor

@@ -32,18 +32,24 @@ const Inner: React.FC<{ from: number; first?: boolean; trans: string; bg: string
   );
 };
 
-type G = { text: string; a: number };
+type P = { text: string; a: number };
+type G = { text: string; a: number; parts: P[] };
 const groups: G[] = (() => {
   const g: G[] = []; let cur: number[] = [];
-  const flush = () => { if (cur.length) { g.push({ text: cur.map((i) => String(SCRIPT[i]).replace(/[.,!?;:]$/, "")).join(" "), a: words[cur[0]].start }); cur = []; } };
+  const flush = () => { if (cur.length) { const parts = cur.map((i) => ({ text: String(SCRIPT[i]).replace(/[.,!?;:]$/, ""), a: words[i].start })); g.push({ text: parts.map((p) => p.text).join(" "), a: parts[0].a, parts }); cur = []; } };
   words.forEach((_, i) => { cur.push(i); if (cur.length === 2 || /[.,!?;:]$/.test(String(SCRIPT[i]))) flush(); });
   flush(); return g;
 })();
+// two-word captions that would wrap onto a second line are shown one word at a time instead (measured with the real font)
+const meas = typeof document !== "undefined" ? document.createElement("canvas").getContext("2d") : null;
+const fits = (s: string) => { if (!meas) return true; meas.font = "900 88px Inter, Arial"; return meas.measureText(s).width + 14 <= 650; };
 export const Captions: React.FC = () => {
   const f = useCurrentFrame(), t = f / FPS;
   const idx = groups.findIndex((g, i) => t >= g.a - 0.02 && t < (groups[i + 1]?.a ?? 99) - 0.02); const g = groups[Math.max(0, idx)];
-  const sc = interpolate(t - g.a, [0, 0.12], [0.75, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.back(2.6)) });
-  return <div style={{ position: "absolute", left: 30, right: 30, top: 880, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, fontSize: 88, lineHeight: 1.05, color: "#fff", WebkitTextStroke: "12px #000", paintOrder: "stroke fill", transform: `scale(${sc})`, textShadow: "0 8px 0 rgba(0,0,0,.35)" }}>{g.text}</div>;
+  const split = g.parts.length > 1 && !fits(g.text), part = split ? [...g.parts].reverse().find((p) => t >= p.a - 0.02) ?? g.parts[0] : null;
+  const text = part ? part.text : g.text, a = part ? part.a : g.a;
+  const sc = interpolate(t - a, [0, 0.12], [0.75, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.back(2.6)) });
+  return <div style={{ position: "absolute", left: 30, right: 30, top: 880, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, fontSize: 88, lineHeight: 1.05, color: "#fff", WebkitTextStroke: "12px #000", paintOrder: "stroke fill", transform: `scale(${sc})`, textShadow: "0 8px 0 rgba(0,0,0,.35)" }}>{text}</div>;
 };
 
 const Demo = ({ t, f }: Ctx) => (<>

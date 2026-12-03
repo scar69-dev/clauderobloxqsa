@@ -73,3 +73,32 @@ save('heart',y)
 # slash: quick blade swipe
 x=t(.3); save('slash',bp(rng.standard_normal(len(x)),2500,9000)*np.exp(-x*14)*np.clip(x/.02,0,1)+np.sin(2*np.pi*3200*x)*np.exp(-x*30)*.25)
 print('sfx ok')
+
+# ---- v5 additions (history / thriller sounds) ----
+def lp(x,hi): return bp(x,0,hi)
+# knock: knuckles on a wooden door
+x=t(.2); save('knock',(np.sin(2*np.pi*(170+60*np.exp(-x*60))*x)*np.exp(-x*34)+0.7*bp(rng.standard_normal(len(x)),500,2600)*np.exp(-x*90)))
+# thud: soft boot / case bump
+x=t(.28); save('thud',np.sin(2*np.pi*(66+70*np.exp(-x*45))*x)*np.exp(-x*17)+0.35*bp(rng.standard_normal(len(x)),150,900)*np.exp(-x*55))
+# scrape: case dragged over floorboards
+x=t(.7); n=bp(rng.standard_normal(len(x)),260,1900)*(0.6+0.4*np.sin(2*np.pi*23*x)); save('scrape',n*np.clip(x/.04,0,1)*np.exp(-x*3.2))
+# boom: explosion = sub drop + low noise rumble + crack
+x=t(2.2); f=34+120*np.exp(-x*7); ph=2*np.pi*np.cumsum(f)/SR; nz=lp(rng.standard_normal(len(x)),520)*np.exp(-x*2.2)
+crack=bp(rng.standard_normal(len(x)),600,6500)*np.exp(-x*22); save('boom',np.sin(ph)*np.exp(-x*2.4)*1.1+nz*1.4+crack*0.8)
+# shatter: window glass
+y=np.zeros(int(SR*0.9)); y[:int(SR*.2)]+=bp(rng.standard_normal(int(SR*.2)),2500,9500)*np.exp(-t(.2)*18)
+for _ in range(34):
+    st=rng.uniform(0.02,0.7); k=t(.05); c=np.sin(2*np.pi*rng.uniform(2800,7200)*k)*np.exp(-k*rng.uniform(60,140))*rng.uniform(.15,.6); i=int(st*SR); y[i:i+len(c)]+=c
+save('shatter',y)
+# tinnitus: ringing ears (soft sine swell)
+x=t(2.4); env=np.clip(x/.25,0,1)*np.clip((2.4-x)/.9,0,1); save('tinnitus',(np.sin(2*np.pi*5200*x+1.4*np.sin(2*np.pi*5*x))*0.9+np.sin(2*np.pi*7900*x)*0.3)*env)
+# tape: measuring tape pulled out (fast ratchet) + lock
+y=np.zeros(int(SR*0.95)); tt=0.0
+while tt<0.72:
+    k=t(.012); c=bp(rng.standard_normal(len(k)),2500,8000)*np.exp(-k*330)+np.sin(2*np.pi*1500*k)*np.exp(-k*260)*.4
+    i=int(tt*SR); y[i:i+len(c)]+=c*(0.55+0.45*np.sin(tt*9)); tt+=1/46.0
+k=t(.12); c=(bp(rng.standard_normal(len(k)),900,5000)*np.exp(-k*70)+np.sin(2*np.pi*620*k)*np.exp(-k*45)*.8); i=int(0.78*SR); y[i:i+len(c)]+=c*1.3
+save('tape',y)
+# beep: tiny LED / arming blip
+y=np.zeros(int(SR*0.4)); note(y,1760,0,26,1,0.4); note(y,1760,0.16,26,0.9,0.4); save('beep',y)
+print('sfx v5 ok')

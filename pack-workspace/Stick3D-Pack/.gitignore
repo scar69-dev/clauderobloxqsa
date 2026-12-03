@@ -9,3 +9,6 @@ ENV-REPORT.md
 *.log
 .DS_Store
 __MACOSX/
+
+# render scratch: scene chunks are re-creatable from the engine (see 02-videos/<name>/out/chunks)
+02-videos/*/out/chunks/

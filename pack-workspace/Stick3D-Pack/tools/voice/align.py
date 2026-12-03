@@ -12,8 +12,8 @@ over = {}
 p = os.path.join(os.path.dirname(scr),'spoken.json')
 if os.path.exists(p): over = json.load(open(p))
 text = open(scr).read()
-disp = re.findall(r"[A-Za-z0-9][A-Za-z0-9'’.-]*", text.replace('(', ' ').replace(')', ' '))
-disp = [w.rstrip('.-') for w in disp]
+disp = re.findall(r"[A-Za-z0-9][A-Za-z0-9'’.:-]*", text.replace('(', ' ').replace(')', ' '))  # ':' kept inside tokens so a clock time like 12:42 stays ONE caption word
+disp = [w.rstrip('.:-') for w in disp]
 toks, owner = [], []
 for i, w in enumerate(disp):
     s = over.get(w, w).lower().replace('’', "'")
