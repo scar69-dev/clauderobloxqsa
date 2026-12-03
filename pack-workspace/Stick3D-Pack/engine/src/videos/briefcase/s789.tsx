@@ -142,13 +142,13 @@ const TAPE_LEN = 1.5;
 export const S9a = ({ t, f }: Ctx) => {
   const c0 = caseAt(9).p, slide = seg(t, 51.95, 52.7, Easing.inOut(Easing.cubic)), cx = lerp(c0[0], c0[0] - TAPE_LEN, slide);
   const tape = seg(t, 50.6, 51.4, Easing.out(Easing.cubic)), label = seg(t, 51.3, 51.6, Easing.out(Easing.back(2))), dots = seg(t, 52.7, 53.1);
-  const TZ = c0[2] - 0.75, tw = TAPE_LEN * tape;
+  const TZ = c0[2] - 0.75, tw = TAPE_LEN * tape, ghostO = 0.42 * seg(slide, 0.03, 0.3) * (1 - seg(slide, 0.75, 1)); // the afterimage only shows once the real case has left its old spot
   return (<>
     <Cam t={t} keys={K9a} />
     <RoomSet t={t} sash={0.5} mm={31} shafts={false} />
     <Person p={[-5.8, 0, -2.0]} h={3.4} look={hitler} f={f} pose={{ mood: slide > 0.85 ? "worry" : "deadpan", hunch: 0.5, lookX: 0, armR: [0.3, 0.436], armRK: 1 }} />
     {/* the case: its old spot (ghost) + the real one sliding to the other side of the leg */}
-    {slide < 1 ? <CaseGhost p={[c0[0], 0, c0[2]]} o={0.4 * (1 - slide)} /> : null}
+    {ghostO > 0.01 ? <CaseGhost p={[c0[0], 0, c0[2]]} o={ghostO} yaw={caseAt(9).yaw} /> : null}
     <group position={[cx - c0[0], 0, 0]}><CaseOnFloor t={9} /></group>
     {/* tape measure (stands up so it reads from the camera) */}
     {tape > 0.02 ? <>
@@ -163,7 +163,7 @@ export const S9a = ({ t, f }: Ctx) => {
     {Array.from({ length: 9 }, (_, i) => { const k = (i + 1) / 10; return dots > i / 9 ? <Ball key={i} p={[lerp(cx, -5.8, k), lerp(0.5, 1.6, k), lerp(c0[2], -2.0, k)]} r={0.1 + 0.03 * Math.sin(t * 12 + i)} color="#ff3b4a" ink={0.03} /> : null; })}
   </>);
 };
-const CaseGhost: React.FC<{ p: V3; o: number }> = ({ p, o }) => <group position={p}><Box p={[0, 0.31, 0]} s={[0.9, 0.62, 0.28]} color="#ffffff" opacity={o} line={2} /></group>;
+const CaseGhost: React.FC<{ p: V3; o: number; yaw?: number }> = ({ p, o, yaw = 0 }) => <group position={p} rotation={[0, yaw, 0]}><Box p={[0, 0.31, 0]} s={[0.9, 0.62, 0.28]} color="#ffffff" opacity={o} line={2} /></group>;
 
 /* =================== S9b: the century ends differently =================== */
 export const S9b = ({ t }: Ctx) => {
