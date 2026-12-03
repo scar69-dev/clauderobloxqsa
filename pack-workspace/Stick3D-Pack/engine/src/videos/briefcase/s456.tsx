@@ -5,7 +5,7 @@ import { Box, Cyl, Ball, CanvasPlane, Surface, INK } from "../../style/toon";
 import { Person, Lights, Door, seg, lerp, clamp, V3 } from "../../style/kit";
 import { WallDoor, Glow } from "../../style/props";
 import { Cam, Key, FaceGroup, hand } from "../../style/extra";
-import { Hut, HUT, Furnish, Outside, Pine, Bunker, StaffCar, Thermo, Plume, Boom, RingFX, Cap, Briefcase as CaseProp, drawDial, ballistic, Cable } from "../../style/history";
+import { Hut, HUT, Furnish, Outside, Pine, Bunker, StaffCar, Thermo, Plume, Boom, RingFX, Cap, Briefcase as CaseProp, drawDial, ballistic } from "../../style/history";
 import { guard, stauff, serg, Ctx, WALK, inOut, POS, track, toWorld } from "./common";
 import { RoomSet, RoomCast, CaseOnFloor, LANE, CASE_X1, CASE_Z } from "./room";
 import { Block } from "./s123";
@@ -98,7 +98,8 @@ export const S5 = ({ t, f }: Ctx) => {
     <Surface p={[0, 0, -0.5]} s={[9, 9]} rot={[-Math.PI / 2, 0, 0]} kind="tile" a="#cfe3da" b="#8fb3a3" unit={1.5} />
     <WallDoor z={WZ5} W={9} kind={"tile" as never} a="#a9d4c4" b="#7fb5a1" unit={1.5} door={{ x: SP[0], w: 2.2, h: 4.0 }} base="#2f6f5e" />
     <Surface p={[-4.5, 4.5, -0.5]} s={[7, 9]} rot={[0, Math.PI / 2, 0]} kind="tile" a="#a9d4c4" b="#7fb5a1" unit={1.5} /><Surface p={[4.5, 4.5, -0.5]} s={[7, 9]} rot={[0, -Math.PI / 2, 0]} kind="tile" a="#a9d4c4" b="#7fb5a1" unit={1.5} />
-    <Box p={[0, 2.7, WZ5 + 0.04]} s={[9, 0.18, 0.08]} color="#2f6f5e" line={2} />
+    {/* tile border stripe: stops at the door opening (door x 2.05..4.25) so it never crosses the sergeant */}
+    <Box p={[-1.225, 2.7, WZ5 + 0.04]} s={[6.55, 0.18, 0.08]} color="#2f6f5e" line={2} /><Box p={[4.375, 2.7, WZ5 + 0.04]} s={[0.25, 0.18, 0.08]} color="#2f6f5e" line={2} />
     {/* the corridor behind the door */}
     <Surface p={[2.6, 0.01, -6.0]} s={[6, 4]} rot={[-Math.PI / 2, 0, 0]} kind="plank" a="#7a5a3a" b="#6a4a2c" unit={1.4} /><Surface p={[2.6, 3, -7.9]} s={[7, 6.2]} kind="plain" a="#7b8c96" b="#7b8c96" /><Glow p={[2.6, 3.0, -6.2]} r={3.2} color="rgba(255,236,170,1)" o={0.35} />
     <Door p={[SP[0], 0, WZ5 + 0.12]} w={2.2} h={4.0} color="#7a5a3a" open={open} />
@@ -115,7 +116,7 @@ export const S5 = ({ t, f }: Ctx) => {
     <Box p={[CASEX, 1.62, -1.95]} s={[1.3, 0.28, 0.9]} color="#7b4a22" /><group position={[CASEX, 1.76, -2.4]} rotation={[-lid, 0, 0]}><Box p={[0, 0.0, 0.45]} s={[1.3, 0.1, 0.9]} color="#6a3f1c" /></group>
     <Parcel p={aPos} led={ledPulse} ledOn={ledOn} s={0.46 - 0.04 * caseLoad} /><Parcel p={[B5X, 1.48, -1.75]} led={0} rot={0.3} />
     {t > ledT && t < ledT + 0.7 ? <RingFX p={[aPos[0], aPos[1] + 1.0, aPos[2] + 0.4]} r={0.2 + (t - ledT) * 3.2} w={0.05} color="255,70,80" o={1 - (t - ledT) / 0.7} /> : null}
-    <Cable pts={[[1.9, 1.52, -1.5], [2.05, 1.5, -1.2], [1.8, 1.5, -1.0], [1.5, 1.52, -1.1]]} r={0.04} color="#d98a3a" /><Cyl p={[0.7, 1.5, -1.05]} rt={0.03} h={0.8} color="#d9d9e0" line={1} rot={[0, 0, Math.PI / 2 + 0.3]} />
+    <Cyl p={[0.7, 1.5, -1.05]} rt={0.03} h={0.8} color="#d9d9e0" line={1} rot={[0, 0, Math.PI / 2 + 0.3]} />
     {/* Stauffenberg: arms parcel A with the pliers, hovers over B, startles at the knock, packs only A */}
     <Person p={P5} h={H} look={stauff} f={f} pose={{ mood: t < 28.15 ? "deadpan" : startle > 0.05 ? "shock" : t < 30 ? "worry" : "gulp", hunch: 1, squash: sq - 0.05 * startle, air: startle > 0.4 ? 0.6 : 0, nerv: t > 28.15 ? 0.5 : 0.1, sweat: t > 27 ? 0.8 : 0.2,
       armL: [hxL / (1 - sq * 0.55), hyL], armLK: 1, armR: [hxR / (1 - sq * 0.55), hyR], armRK: 1, lookX: t < 26.8 ? -0.5 : t < 28.15 ? 0.6 : t < 29.5 ? 1 : -0.4 }} />
