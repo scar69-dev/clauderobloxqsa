@@ -47,9 +47,9 @@ Read `rules/CREATIVE-FREEDOM.md`. For each scene: read the exact words -> write 
 3. Build scenes in a new file `engine/src/videos/<name>.tsx` (copy patterns from the example). Register composition in Root.tsx.
 4. SFX: write `02-videos/<name>/sfx-events.json` (sparse!) -> `python3 tools/mix_sfx.py engine/public/voice.wav sfx-events.json engine/public/mix.wav sfx`. Enable `<Audio src={staticFile("mix.wav")}/>`.
 5. CHECK before showing anything: 8-10 stills at scale 0.4 -> contact sheet; run `rules/QUALITY-CHECKLIST.md` (feet on ground, no teleport, no clipping, props contact, caption readable, nothing new in last 0.9 s before a cut, no shake). Fix, re-check.
-6. Render full (background, report real progress), mux with ffmpeg (`-c:v copy -c:a aac -b:a 192k`), verify duration/streams, look at a 1-fps contact sheet of the final file, send the mp4 to the user. Copy to `99-exports/`.
+6. Render full (background, report real progress), mux with ffmpeg (`-c:v copy -c:a aac -b:a 192k`), verify duration/streams, look at a 1-fps contact sheet of the final file, send the mp4 to the user. Copy to `99-exports/`. Videos longer than ~25 s: render in scene-aligned chunks with `tools/render_chunks.sh <CompId> <outDir> A:0-946 B:947-1094 ...` (each chunk = own `remotion render`; ~30-45 frames/min on 4 cores), then `tools/stitch_chunks.sh <outDir> engine/public/mix.wav 99-exports/<name>.mp4 A B ...` (concat + mux). A chunk can be re-rendered alone; copy-cut an old chunk only at a keyframe (`ffprobe -show_entries packet=pts_time,flags`).
 7. Feedback loop: change only affected scenes (partial render + re-stitch with ffmpeg concat) unless camera/caption changes affect all.
-8. After delivery: update `_ledger.md`, add new reusable poses/props to ACTION-LIBRARY.
+8. After delivery: update `_ledger.md`, add new reusable poses/props to ACTION-LIBRARY. The user wants an UPDATED PACK ZIP after every video: `python3 tools/pack_zip.py <dir>/Stick3D-Pack.zip` (keeps engine, rules, tools, all video folders and `99-exports/`; leaves out node_modules, sfx/, .gl-flag, chunk scratch), send it together with the mp4.
 
 ## 7. HONEST LIMITS (state them, never over-promise)
 - Audio cannot be heard by Claude: SFX are chosen by rules/measurement; user's ears are final.
