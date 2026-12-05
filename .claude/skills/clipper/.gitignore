@@ -1,0 +1,4 @@
+# created by setup.sh on each machine; not portable, never commit
+bin/
+__pycache__/
+*.pyc

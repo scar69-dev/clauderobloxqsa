@@ -1,0 +1,77 @@
+{
+ "layout": "auto",
+ "clips": [
+  {
+   "name": "01_wasted_in_a_van",
+   "in": 3979.4,
+   "out": 4008.0,
+   "hook": "This is where we *die*",
+   "title": "\"Why am I in a VAN?\" \ud83d\udc80 GTA 6",
+   "caption": "4 stars, no heals, one van #gta6 #gta #gaming #fyp",
+   "judge": {
+    "hook": 8,
+    "payoff": 9,
+    "standalone": 8,
+    "emotion": 8,
+    "share": 7
+   },
+   "why": "doomed escape ends on the WASTED screen"
+  },
+  {
+   "name": "02_we_are_so_cooked",
+   "cuts": [
+    [
+     3822.4,
+     3848.4
+    ],
+    [
+     3853.4,
+     3864.6
+    ]
+   ],
+   "hook": "GTA 6 cops are *way* smarter",
+   "title": "GTA 6 cops don't play fair \ud83d\ude2d",
+   "caption": "roadblock + chopper = cooked #gta6 #gta #gaming",
+   "judge": {
+    "hook": 8,
+    "payoff": 6,
+    "standalone": 7,
+    "emotion": 7,
+    "share": 7
+   },
+   "why": "roadblock then a helicopter, \"we are so cooked\""
+  },
+  {
+   "name": "03_banned_on_day_one",
+   "in": 2324.8,
+   "out": 2360.3,
+   "hook": "This NPC almost got him *banned*",
+   "title": "This GTA 6 NPC almost got him banned \ud83d\ude02",
+   "caption": "day one btw #gta6 #gta #funny",
+   "judge": {
+    "hook": 9,
+    "payoff": 8,
+    "standalone": 8,
+    "emotion": 8,
+    "share": 9
+   },
+   "why": "funny panic, quotable line"
+  },
+  {
+   "name": "04_interact_with_everything",
+   "in": 2836.9,
+   "out": 2852.0,
+   "hook": "GTA 6 lets you do *THIS*",
+   "title": "You can interact with EVERYTHING in GTA 6",
+   "caption": "the detail is insane #gta6 #gta #gaming",
+   "judge": {
+    "hook": 7,
+    "payoff": 6,
+    "standalone": 7,
+    "emotion": 6,
+    "share": 7
+   },
+   "why": "GTA 6 detail people are searching for"
+  }
+ ]
+}
